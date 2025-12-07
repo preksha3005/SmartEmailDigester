@@ -1,0 +1,109 @@
+# Inbox Whisperer Configuration File
+# Copy this file to config.yaml and fill in your credentials
+
+# ============================================================================
+# IMAP Configuration
+# ============================================================================
+# Configure your email server connection for fetching unread emails
+imap:
+  # IMAP server hostname
+  # Common values:
+  #   - Gmail: imap.gmail.com
+  #   - Outlook: outlook.office365.com
+  #   - Yahoo: imap.mail.yahoo.com
+  server: imap.gmail.com
+  
+  # IMAP server port (993 is standard for SSL/TLS)
+  port: 993
+  
+  # Your email address
+  email: your-email@gmail.com
+  
+  # Email password or app-specific password
+  # For Gmail: Generate an app password at https://myaccount.google.com/apppasswords
+  # For Outlook: Use your regular password or app password
+  # IMPORTANT: Keep this file secure and never commit it to version control
+  password: your-app-password-here
+  
+  # Use SSL/TLS encryption (recommended: true)
+  use_ssl: true
+
+# ============================================================================
+# LLM Configuration
+# ============================================================================
+# Configure the Large Language Model for email classification and summarization
+# 
+# OPTION 1: Use Ollama (FREE, runs locally on your computer)
+# - Install Ollama from https://ollama.com
+# - Run: ollama pull llama3.2
+# - Set api_key to "ollama" and model to "llama3.2"
+# - No internet required for LLM calls!
+#
+# OPTION 2: Use OpenAI (paid, cloud-based)
+# - Get API key at https://platform.openai.com/api-keys
+# - Set api_key to your OpenAI key and model to "gpt-4" or "gpt-3.5-turbo"
+llm:
+  # API key
+  # For Ollama (FREE): Set to "ollama"
+  # For OpenAI (PAID): Set to your OpenAI API key (starts with sk-)
+  api_key: ollama
+  
+  # Model to use for classification and summarization
+  # For Ollama: llama3.2, llama3.1, mistral, phi3, etc.
+  # For OpenAI: gpt-4, gpt-4-turbo, gpt-3.5-turbo
+  model: llama3.2
+  
+  # Base URL (optional)
+  # For Ollama: http://localhost:11434/v1 (auto-detected if api_key is "ollama")
+  # For OpenAI: Leave commented out or use default
+  # base_url: http://localhost:11434/v1
+  
+  # Temperature controls randomness (0.0 = deterministic, 1.0 = creative)
+  # Recommended: 0.3 for consistent, focused summaries
+  temperature: 0.3
+  
+  # Maximum tokens for LLM responses
+  # 150 tokens ≈ 100-120 words, suitable for email summaries
+  max_tokens: 150
+
+# ============================================================================
+# Telegram Notifications (Optional)
+# ============================================================================
+# Send a notification to Telegram when digest generation completes
+telegram:
+  # Enable or disable Telegram notifications
+  enabled: false
+  
+  # Telegram bot token
+  # Create a bot and get token from @BotFather on Telegram
+  # Format: 123456789:ABCdefGHIjklMNOpqrsTUVwxyz
+  bot_token: your-telegram-bot-token-here
+  
+  # Telegram chat ID where notifications will be sent
+  # Get your chat ID by messaging @userinfobot on Telegram
+  # Format: 123456789 (numeric)
+  chat_id: your-telegram-chat-id-here
+
+# ============================================================================
+# Auto-Archive (Optional)
+# ============================================================================
+# Automatically move low-priority emails to an archive folder
+auto_archive:
+  # Enable or disable auto-archiving
+  enabled: false
+  
+  # Categories to automatically archive
+  # Emails classified into these categories will be moved to the archive folder
+  # and marked as read
+  categories:
+    - Low Priority
+    - Newsletters
+
+# ============================================================================
+# Output Configuration
+# ============================================================================
+# Configure where digest files are saved
+output:
+  # Directory where JSON and Markdown digest files will be saved
+  # Files are named with timestamps: digest_YYYYMMDD_HHMMSS.json
+  directory: digest

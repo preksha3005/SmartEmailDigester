@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Base styles */
+@layer base {
+  body {
+    @apply font-sans;
+  }
+}
+
+/* Custom utility classes */
+@layer utilities {
+  .transition-default {
+    @apply transition-all duration-default ease-in-out;
+  }
+}

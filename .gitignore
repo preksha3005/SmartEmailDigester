@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Ollama
+.ollama/
+
+# Config files with secrets
+config/config.yaml
+*.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+
+# Digest files (generated)
+digest/*.json
+digest/*.md
+!digest/.gitkeep
+!digest/README.md
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Frontend build
+src/frontend/dist/
+src/frontend/.vite/
+src/frontend/public/digest/*.json
+!src/frontend/public/digest/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Testing
+.hypothesis/

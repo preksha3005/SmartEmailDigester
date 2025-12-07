@@ -1,0 +1,49 @@
+# Inbox Whisperer Configuration - FREE Ollama Setup
+# This config uses Ollama for 100% free, local AI processing
+
+# ============================================================================
+# IMAP Configuration - YOUR EMAIL SETTINGS
+# ============================================================================
+imap:
+  # Gmail example (most common)
+  server: imap.gmail.com
+  port: 993
+  email: your-email@gmail.com
+  
+  # IMPORTANT: For Gmail, you need an "App Password" not your regular password
+  # Get it here: https://myaccount.google.com/apppasswords
+  password: your-app-password-here
+  
+  use_ssl: true
+
+# ============================================================================
+# LLM Configuration - FREE OLLAMA (NO API KEY NEEDED!)
+# ============================================================================
+llm:
+  # Set to "ollama" for free local AI
+  api_key: ollama
+  
+  # Model to use (download first with: ollama pull llama3.2)
+  # Options: llama3.2, llama3.1, mistral, phi3
+  model: llama3.2
+  
+  # These settings work well for email summaries
+  temperature: 0.3
+  max_tokens: 150
+
+# ============================================================================
+# Optional Features (Disabled by Default)
+# ============================================================================
+telegram:
+  enabled: false
+  bot_token: ""
+  chat_id: ""
+
+auto_archive:
+  enabled: false
+  categories:
+    - Low Priority
+    - Newsletters
+
+output:
+  directory: digest
